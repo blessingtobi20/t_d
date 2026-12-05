@@ -100,112 +100,263 @@
     .hidden {
       display: none;
     }
+
+    body { overflow: auto; padding: 28px 16px; min-height: 100dvh; }
+    [hidden], .hidden { display: none !important; }
+    main { width: min(100%, 780px); text-align: center; margin: auto; }
+    h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin-bottom: 14px; }
+    h2 { font-size: 1.55rem; margin-bottom: 12px; }
+    p { line-height: 1.5; }
+    .muted { color: #d7cfe9; margin-bottom: 20px; }
+    .panel { border: 1px solid #ffffff24; border-radius: 24px; padding: clamp(18px, 4vw, 32px); background: #ffffff0d; }
+    .buttons { gap: 12px; margin: 20px 0; }
+    button { padding: 12px 22px; font-weight: 600; min-height: 44px; }
+    button:focus-visible, input:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    button.secondary { background: #ffffff12; box-shadow: none; border: 1px solid #ffffff36; }
+    button.secondary:hover { background: #ffffff26; }
+    .mode-choice { flex: 1 1 230px; border-radius: 18px; padding: 22px; text-align: left; }
+    .mode-choice span { display: block; font-size: .85rem; margin-top: 8px; font-weight: 400; }
+    .count-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 14px 0 22px; }
+    .count-row button { width: 48px; padding: 10px; }
+    input { border: 1px solid #ffffff45; border-radius: 12px; min-width: 0; padding: 12px; background: #17132c; color: white; font-size: 1rem; }
+    input::placeholder { color: #b4aaca; }
+    #playerCount { width: 78px; text-align: center; }
+    #nameFields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; text-align: left; }
+    .name-field { display: grid; gap: 6px; font-size: .85rem; color: #e1d5f2; }
+    .name-field input { width: 100%; }
+    .player-list { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin: 15px 0 24px; }
+    .player-list button { overflow-wrap: anywhere; max-width: 100%; border-radius: 12px; padding: 10px 14px; font-size: .95rem; }
+    .player-list button[aria-pressed="true"] { outline: 2px solid #f6c3ff; background: #7928ca; box-shadow: none; }
+    .turn-label { font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: #d9b2ff; }
+    #activePlayer { font-size: clamp(1.7rem,6vw,3.1rem); margin: 7px 0; overflow-wrap: anywhere; }
+    .card { width: 100%; max-width: none; margin: 16px 0; min-height: 175px; flex-direction: column; gap: 8px; font-size: clamp(1.15rem,3vw,1.8rem); overflow-wrap: anywhere; }
+    #resultKind { color: #f9b7e8; font-size: .8rem; letter-spacing: .13em; text-transform: uppercase; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .footer { position: static; text-align: center; margin: 22px 0 0; }
+    #setupError { color: #ffb7dc; min-height: 1.5em; margin-top: 10px; }
+    @media(max-width: 480px) { #nameFields { grid-template-columns: 1fr; } .toolbar button { flex: 1 1 120px; } .buttons > button { flex: 1 1 120px; } }
+    @media(prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
-
-  <!-- Mode selection screen -->
-  <div id="modeScreen">
+  <main>
     <h1>Truth or Dare 🎯</h1>
-    <p style="margin-bottom: 20px;">Choose your game mode</p>
-    <div class="buttons">
-      <button id="everyoneBtn">Everyone 👨‍👩‍👧‍👦</button>
-      <button id="adultBtn">18+ 🔥</button>
-    </div>
-  </div>
-
-  <!-- Main game screen -->
-  <div id="gameScreen" class="hidden">
-    <h1>Truth or Dare</h1>
-    <div class="buttons">
-      <button id="truthBtn">Truth 😏</button>
-      <button id="dareBtn">Dare 😈</button>
-      <button id="backBtn">⬅ Change Mode</button>
-    </div>
-    <div class="card" id="result">Click a button to begin!</div>
-  </div>
-
-  <div class="footer">Play with friends and have fun 🎉</div>
-
+    <section id="modeScreen" class="panel" aria-labelledby="modeTitle">
+      <h2 id="modeTitle">How are we playing?</h2>
+      <p class="muted">Choose how everyone is joining the fun.</p>
+      <div class="buttons">
+        <button type="button" class="mode-choice" data-mode="online">🌐 Online<span>One host shares their screen on a call.</span></button>
+        <button type="button" class="mode-choice" data-mode="physical">🎉 In-person<span>Everyone plays together on one device.</span></button>
+      </div>
+    </section>
+    <section id="ratingScreen" class="panel" hidden aria-labelledby="ratingTitle">
+      <h2 id="ratingTitle">Choose your game rating</h2>
+      <p class="muted">Make sure everyone is comfortable with the questions.</p>
+      <div class="buttons">
+        <button id="everyoneBtn" type="button">Everyone 👨‍👩‍👧‍👦</button>
+        <button id="adultBtn" type="button">18+ 🔥</button>
+      </div>
+      <button id="ratingBack" type="button" class="secondary">← Back</button>
+    </section>
+    <section id="setupScreen" class="panel" hidden aria-labelledby="setupTitle">
+      <h2 id="setupTitle">Who's playing?</h2>
+      <p class="muted" id="setupHint"></p>
+      <form id="setupForm">
+        <label for="playerCount">Number of players (2–20)</label>
+        <div class="count-row">
+          <button id="decrease" type="button" class="secondary" aria-label="Remove one player">−</button>
+          <input id="playerCount" type="number" min="2" max="20" step="1" value="2" required inputmode="numeric">
+          <button id="increase" type="button" class="secondary" aria-label="Add one player">+</button>
+        </div>
+        <div id="nameFields"></div>
+        <p id="setupError" role="alert"></p>
+        <div class="buttons">
+          <button id="setupBack" type="button" class="secondary">← Back</button>
+          <button type="submit">Start game →</button>
+        </div>
+      </form>
+    </section>
+    <section id="gameScreen" class="panel" hidden aria-labelledby="activePlayer">
+      <p class="muted" id="gameMode"></p>
+      <div id="playerList" class="player-list" aria-label="Choose whose turn it is"></div>
+      <p class="turn-label">Current player</p>
+      <h2 id="activePlayer" aria-live="polite"></h2>
+      <p id="turnCount" class="muted"></p>
+      <div class="card" id="result" aria-live="polite">
+        <span id="resultKind"></span>
+        <span id="question">Choose Truth or Dare to begin!</span>
+      </div>
+      <div class="buttons">
+        <button id="truthBtn" type="button">Truth 😏</button>
+        <button id="dareBtn" type="button">Dare 😈</button>
+      </div>
+      <div class="toolbar">
+        <button id="randomBtn" type="button" class="secondary">↝ Random player</button>
+        <button id="nextBtn" type="button" class="secondary">Next player →</button>
+        <button id="editBtn" type="button" class="secondary">Edit players</button>
+        <button id="backBtn" type="button" class="secondary">Change mode</button>
+      </div>
+      <p class="footer">Anyone can skip a challenge, no explanation needed.</p>
+    </section>
+    <p class="footer">Play with friends and have fun 🎉</p>
+  </main>
   <script>
-    let rating = "pg"; // default mode
-    const modeScreen = document.getElementById("modeScreen");
-    const gameScreen = document.getElementById("gameScreen");
-    const truthBtn = document.getElementById("truthBtn");
-    const dareBtn = document.getElementById("dareBtn");
-    const backBtn = document.getElementById("backBtn");
-    const result = document.getElementById("result");
-
-    document.getElementById("everyoneBtn").addEventListener("click", () => {
-      rating = "pg";
-      modeScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-    });
-
-    document.getElementById("adultBtn").addEventListener("click", () => {
-      rating = "r";
-      modeScreen.classList.add("hidden");
-      gameScreen.classList.remove("hidden");
-    });
-
-    backBtn.addEventListener("click", () => {
-      gameScreen.classList.add("hidden");
-      modeScreen.classList.remove("hidden");
-      result.innerHTML = "Click a button to begin!";
-    });
-
-    async function getTruth() {
-      try {
-        const res = await fetch(`https://api.truthordarebot.xyz/api/truth?rating=${rating}&_=${Date.now()}`);
-        const data = await res.json();
-        return data.question || "No question available.";
-      } catch (err) {
-        console.error(err);
-        return "Failed to fetch truth. Check your connection!";
+    const $ = id => document.getElementById(id);
+    const screens = ['modeScreen', 'ratingScreen', 'setupScreen', 'gameScreen'];
+    let mode = 'physical', rating = 'pg', count = 2;
+    let drafts = [], players = [], active = 0, turn = 1;
+    let pending = null, requestId = 0;
+    const remoteDares = [
+      'Do your best celebrity impression for 20 seconds.',
+      'Invent a dramatic movie trailer about your day.',
+      'Show the group an interesting object nearby, only if you are comfortable.',
+      'Make up a five-second dance and perform it on camera.',
+      'Draw a cat with your non-dominant hand and show the result.',
+      'Give your best weather forecast for tomorrow using a silly voice.',
+      'Speak like a sports commentator for your next sentence.',
+      'Describe a film badly and have the others guess it.',
+      'Make up a new handshake using only hand gestures.',
+      'Say a tongue twister three times.'
+    ];
+    const adultRemoteDares = [
+      'Give another consenting player an over-the-top romantic movie compliment.',
+      'Deliver your cheesiest pickup line to the group.',
+      'Act out a dramatic first-date introduction.',
+      'Describe your ideal date as if you are selling a luxury holiday.'
+    ];
+    const fallbackTruths = ['What is your funniest childhood memory?', 'What is a surprising hobby you would like to try?', 'What is the nicest compliment you have received?', 'What is your most unusual talent?'];
+    const fallbackDares = ['Do a dramatic reading of a short made-up poem.', 'Mime an animal and let everyone guess.', 'Make up a new dance move.', 'Tell a joke without smiling.'];
+    const choice = list => list[Math.floor(Math.random() * list.length)];
+    function cancelQuestion() {
+      requestId++;
+      if (pending) pending.abort();
+      pending = null;
+      $('truthBtn').disabled = $('dareBtn').disabled = false;
+    }
+    function show(screen) {
+      cancelQuestion();
+      screens.forEach(id => { $(id).hidden = id !== screen; });
+    }
+    document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => {
+      mode = button.dataset.mode;
+      show('ratingScreen');
+    }));
+    $('ratingBack').addEventListener('click', () => show('modeScreen'));
+    function setup(nextRating) {
+      rating = nextRating;
+      $('setupHint').textContent = mode === 'online' ? 'Enter the names of everyone on the call. The host controls the game.' : 'Enter the names of everyone in the room.';
+      $('playerCount').value = count;
+      renderNames();
+      show('setupScreen');
+    }
+    $('everyoneBtn').addEventListener('click', () => setup('pg'));
+    $('adultBtn').addEventListener('click', () => setup('r'));
+    $('setupBack').addEventListener('click', () => show('ratingScreen'));
+    function renderNames() {
+      const fields = $('nameFields');
+      fields.replaceChildren();
+      for (let i = 0; i < count; i++) {
+        const label = document.createElement('label');
+        label.className = 'name-field';
+        label.textContent = 'Player ' + (i + 1);
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.maxLength = 40;
+        input.required = true;
+        input.placeholder = 'Enter name';
+        input.value = drafts[i] || '';
+        input.addEventListener('input', () => { drafts[i] = input.value; $('setupError').textContent = ''; });
+        label.append(input);
+        fields.append(label);
       }
+      $('decrease').disabled = count <= 2;
+      $('increase').disabled = count >= 20;
+      $('setupError').textContent = '';
     }
-
-    async function getDare() {
+    function setCount(next) {
+      count = Math.min(20, Math.max(2, Math.floor(next)));
+      $('playerCount').value = count;
+      renderNames();
+    }
+    $('playerCount').addEventListener('input', () => {
+      const n = Number($('playerCount').value);
+      if (Number.isInteger(n) && n >= 2 && n <= 20 && n !== count) { count = n; renderNames(); }
+    });
+    $('decrease').addEventListener('click', () => setCount(count - 1));
+    $('increase').addEventListener('click', () => setCount(count + 1));
+    $('setupForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const n = Number($('playerCount').value);
+      if (!Number.isInteger(n) || n < 2 || n > 20 || n !== count) { $('setupError').textContent = 'Choose a valid player count between 2 and 20.'; return; }
+      const names = Array.from($('nameFields').querySelectorAll('input'), input => input.value.trim());
+      if (names.some(name => !name)) { $('setupError').textContent = 'Please enter every player’s name.'; return; }
+      if (new Set(names.map(name => name.toLowerCase())).size !== names.length) { $('setupError').textContent = 'Use a different name or nickname for each player.'; return; }
+      names.forEach((name, i) => { drafts[i] = name; });
+      players = names;
+      active = 0;
+      turn = 1;
+      show('gameScreen');
+      renderTurn();
+    });
+    function renderTurn() {
+      cancelQuestion();
+      $('gameMode').textContent = (mode === 'online' ? '🌐 Online · Screen-share' : '🎉 In-person') + ' · ' + (rating === 'pg' ? 'Everyone' : '18+') + ' · ' + players.length + ' players';
+      $('activePlayer').textContent = players[active];
+      $('turnCount').textContent = 'Turn ' + turn;
+      $('resultKind').textContent = '';
+      $('question').textContent = 'Choose Truth or Dare!';
+      const list = $('playerList');
+      list.replaceChildren();
+      players.forEach((name, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'secondary';
+        button.textContent = name;
+        button.setAttribute('aria-pressed', String(i === active));
+        button.addEventListener('click', () => { if (i !== active) selectPlayer(i); });
+        list.append(button);
+      });
+    }
+    function selectPlayer(i) { active = i; turn++; renderTurn(); }
+    $('nextBtn').addEventListener('click', () => selectPlayer((active + 1) % players.length));
+    $('randomBtn').addEventListener('click', () => {
+      const offset = 1 + Math.floor(Math.random() * (players.length - 1));
+      selectPlayer((active + offset) % players.length);
+    });
+    $('editBtn').addEventListener('click', () => setup(rating));
+    $('backBtn').addEventListener('click', () => show('modeScreen'));
+    async function handleQuestion(kind) {
+      cancelQuestion();
+      const id = requestId;
+      const controller = new AbortController();
+      pending = controller;
+      $('truthBtn').disabled = $('dareBtn').disabled = true;
+      $('resultKind').textContent = kind;
+      $('question').textContent = 'Picking a challenge…';
+      let question;
       try {
-        const res = await fetch(`https://api.truthordarebot.xyz/api/dare?rating=${rating}&_=${Date.now()}`);
-        const data = await res.json();
-        return data.question || "No dare available.";
-      } catch (err) {
-        console.error(err);
-        return "Failed to fetch dare. Check your connection!";
+        if (mode === 'online' && kind === 'Dare') {
+          question = choice(rating === 'r' ? remoteDares.concat(adultRemoteDares) : remoteDares);
+        } else {
+          const response = await fetch('https://api.truthordarebot.xyz/api/' + kind.toLowerCase() + '?rating=' + rating + '&_=' + Date.now(), { signal: controller.signal });
+          if (!response.ok) throw new Error('Question request failed');
+          const data = await response.json();
+          if (typeof data.question !== 'string' || !data.question.trim()) throw new Error('No question');
+          question = data.question;
+        }
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        question = choice(kind === 'Truth' ? fallbackTruths : fallbackDares);
+      } finally {
+        if (id === requestId) {
+          pending = null;
+          $('truthBtn').disabled = $('dareBtn').disabled = false;
+        }
       }
+      if (id === requestId) $('question').textContent = question;
     }
-
-    truthBtn.addEventListener("click", () => handleTruth());
-    dareBtn.addEventListener("click", () => handleDare());
-
-    async function handleTruth() {
-      disableButtons();
-      result.innerHTML = "Fetching a truth... 🤔";
-      const question = await getTruth();
-      result.innerHTML = `<strong>Truth:</strong> ${question}`;
-      enableButtons();
-    }
-
-    async function handleDare() {
-      disableButtons();
-      result.innerHTML = "Fetching a dare... 😜";
-      const question = await getDare();
-      result.innerHTML = `<strong>Dare:</strong> ${question}`;
-      enableButtons();
-    }
-
-    function disableButtons() {
-      truthBtn.disabled = true;
-      dareBtn.disabled = true;
-    }
-
-    function enableButtons() {
-      setTimeout(() => {
-        truthBtn.disabled = false;
-        dareBtn.disabled = false;
-      }, 2000);
-    }
+    $('truthBtn').addEventListener('click', () => handleQuestion('Truth'));
+    $('dareBtn').addEventListener('click', () => handleQuestion('Dare'));
   </script>
 </body>
 </html>
