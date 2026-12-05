@@ -151,7 +151,7 @@
     </section>
     <section id="ratingScreen" class="panel" hidden aria-labelledby="ratingTitle">
       <h2 id="ratingTitle">Choose your game rating</h2>
-      <p class="muted">Make sure everyone is comfortable with the questions.</p>
+      <p class="muted">Choose Everyone or a bolder, flirty 18+ game for adults only. Every challenge is optional.</p>
       <div class="buttons">
         <button id="everyoneBtn" type="button">Everyone 👨‍👩‍👧‍👦</button>
         <button id="adultBtn" type="button">18+ 🔥</button>
@@ -196,7 +196,7 @@
         <button id="editBtn" type="button" class="secondary">Edit players</button>
         <button id="backBtn" type="button" class="secondary">Change mode</button>
       </div>
-      <p class="footer">Anyone can skip a challenge, no explanation needed.</p>
+      <p class="footer">Anyone can skip a challenge, no explanation needed. Respect every player's boundaries.</p>
     </section>
     <p class="footer">Play with friends and have fun 🎉</p>
   </main>
@@ -218,12 +218,122 @@
       'Make up a new handshake using only hand gestures.',
       'Say a tongue twister three times.'
     ];
-    const adultRemoteDares = [
-      'Give another consenting player an over-the-top romantic movie compliment.',
-      'Deliver your cheesiest pickup line to the group.',
-      'Act out a dramatic first-date introduction.',
-      'Describe your ideal date as if you are selling a luxury holiday.'
+    const adultTruths = [
+      "Who in this game would you most want to flirt with, if anyone?",
+      "What is the biggest thing that gives you butterflies?",
+      "Have you ever had a crush on someone you absolutely should not have?",
+      "What is your biggest romantic guilty pleasure?",
+      "What is the boldest first move you have ever made?",
+      "Have you ever pretended not to like someone you were actually obsessed with?",
+      "What is your biggest turn-on in someone's personality?",
+      "What is your most unexpected turn-off?",
+      "Have you ever caught feelings for a friend?",
+      "What is the most embarrassing thing you have done to impress a crush?",
+      "Would you rather have a secret admirer or confess your crush?",
+      "What is the wildest excuse you have used to get someone's attention?",
+      "Have you ever been jealous without admitting it?",
+      "What is one red flag you used to find attractive?",
+      "Have you ever flirted with someone just for the thrill of it?",
+      "What is your most chaotic dating story?",
+      "Have you ever sent a flirty message and immediately regretted it?",
+      "What makes someone instantly irresistible to you?",
+      "What is the most daring outfit you would wear on a date?",
+      "Have you ever kissed someone and then wished you hadn't?",
+      "What is the biggest lie you have told to avoid an awkward date?",
+      "Would you date someone from this group if the circumstances were right?",
+      "What is the most romantic thing you secretly wish someone would do for you?",
+      "Have you ever had a crush on two people at the same time?",
+      "What is the most dramatic thing you have done after a breakup?",
+      "What is the longest you have kept a crush secret?",
+      "Would you rather initiate the first kiss or be surprised by it?",
+      "What is your favorite kind of flirting?",
+      "What would make you cancel a date immediately?",
+      "Have you ever imagined a relationship with someone who had no idea?",
+      "What is the most awkward compliment you have received?",
+      "Have you ever gone back to someone you swore you were done with?",
+      "What is one thing that makes you blush every time?",
+      "What is your most embarrassing dating-app moment?",
+      "Who was your most unexpected crush?",
+      "What is the boldest romantic question you would ask someone you like?",
+      "What is your biggest weakness when someone is flirting with you?",
+      "What is something you find attractive that most people overlook?",
+      "What's a relationship opinion you would normally keep to yourself?",
+      "Have you ever been caught checking someone out?"
     ];
+    const adultRemoteDares = [
+      "Deliver a dangerously cheesy pickup line to the camera.",
+      "Give your best flirty wink, then immediately act completely innocent.",
+      "Act like you are auditioning for the lead role in a romance film.",
+      "Make up a three-line love confession to an imaginary crush.",
+      "Send the group a kiss emoji without saying a word.",
+      "Give a dramatic first-date introduction in your smoothest voice.",
+      "Describe your ideal date like a luxury commercial.",
+      "Flirt with an imaginary person using only facial expressions for ten seconds.",
+      "Perform your most confident runway walk if you have space.",
+      "Read the sentence 'I knew you couldn't resist me' like a dramatic movie villain.",
+      "Make up a playful nickname for a willing player.",
+      "Deliver a compliment to a consenting player as if it were a royal announcement.",
+      "Act out getting caught staring at your crush.",
+      "Do your best fake jealous reaction to an imaginary love triangle.",
+      "Sing one original line of a pretend love song.",
+      "Try to make the group laugh using your worst pickup line.",
+      "Pretend you have just received a very bold love letter and react silently.",
+      "Give a fictional dating-profile introduction in your most charming voice.",
+      "Make up a flirty text and read it aloud instead of sending it.",
+      "Act out the world's most awkward first kiss scene using only yourself and an imaginary partner.",
+      "Hold your best smoldering movie-star expression for five seconds.",
+      "Say three ridiculous reasons someone should take you on a date.",
+      "Give the camera your best slow-motion romantic movie entrance.",
+      "Create a dramatic breakup speech to an object near you.",
+      "Describe your fictional secret admirer without using the word love.",
+      "Speak in your smoothest voice for your next two sentences.",
+      "Tell the group a fake scandalous celebrity romance rumor about imaginary characters.",
+      "Make up a bold one-line dating bio on the spot.",
+      "Act out accepting an imaginary marriage proposal in the most ridiculous way.",
+      "Give a pretend awards speech thanking your imaginary crush."
+    ];
+    const adultPhysicalDares = [
+      "Do your most confident catwalk across the room, if there is safe space.",
+      "Give a consenting player your cheesiest pickup line, or direct it at the room.",
+      "Act out a dramatic confession of love to a cushion.",
+      "Use only facial expressions to fake flirting with an imaginary crush.",
+      "Give a five-second movie-star smolder to the group.",
+      "Perform an exaggerated slow dance with an imaginary partner.",
+      "Recreate an awkward first-date introduction with a willing volunteer or solo.",
+      "Pretend to be a contestant on a dating show and introduce yourself.",
+      "Write a funny fictional love note and read it aloud.",
+      "Make up a playful secret-admirer message for an imaginary person.",
+      "Give the room your best smooth-talking movie character impression.",
+      "Act out discovering that an imaginary crush likes you back.",
+      "Describe a fictional romantic scandal in your most dramatic newsreader voice.",
+      "Deliver a mock breakup speech to a chair.",
+      "Make up a five-second seductive dance with no touching or removal of clothing.",
+      "Express three fictional moods of a crush using facial expressions.",
+      "Give a willing player a sincere compliment without using the word nice.",
+      "Create a ridiculous romantic pet name for yourself.",
+      "Say a romantic movie-style line while keeping a completely straight face.",
+      "Act out your funniest imaginary dating disaster.",
+      "Make up a one-line dating profile that would make everyone laugh.",
+      "Ask an imaginary crush on a date like a Shakespearean character.",
+      "Perform a pretend proposal to an everyday object.",
+      "Give a dramatic villain laugh after a fictional love confession.",
+      "Mime getting caught flirting and trying to explain yourself.",
+      "Invent a secret handshake with a willing player, or mime one solo.",
+      "Say your most dramatic fake jealousy line.",
+      "Give an imaginary crush a ten-second motivational speech.",
+      "Create a silly original romantic jingle.",
+      "Describe your fictional dream date using only three exaggerated gestures."
+    ];
+    const adultDecks = new Map();
+    function drawAdultQuestion(kind) {
+      const key = kind === 'Truth' ? 'truth' : mode;
+      const pool = kind === 'Truth' ? adultTruths : mode === 'online' ? adultRemoteDares : adultPhysicalDares;
+      if (!adultDecks.has(key) || adultDecks.get(key).length === 0) {
+        adultDecks.set(key, [...pool]);
+      }
+      const deck = adultDecks.get(key);
+      return deck.splice(Math.floor(Math.random() * deck.length), 1)[0];
+    }
     const fallbackTruths = ['What is your funniest childhood memory?', 'What is a surprising hobby you would like to try?', 'What is the nicest compliment you have received?', 'What is your most unusual talent?'];
     const fallbackDares = ['Do a dramatic reading of a short made-up poem.', 'Mime an animal and let everyone guess.', 'Make up a new dance move.', 'Tell a joke without smiling.'];
     const choice = list => list[Math.floor(Math.random() * list.length)];
@@ -293,6 +403,7 @@
       if (new Set(names.map(name => name.toLowerCase())).size !== names.length) { $('setupError').textContent = 'Use a different name or nickname for each player.'; return; }
       names.forEach((name, i) => { drafts[i] = name; });
       players = names;
+      adultDecks.clear();
       active = 0;
       turn = 1;
       show('gameScreen');
@@ -335,8 +446,10 @@
       $('question').textContent = 'Picking a challenge…';
       let question;
       try {
-        if (mode === 'online' && kind === 'Dare') {
-          question = choice(rating === 'r' ? remoteDares.concat(adultRemoteDares) : remoteDares);
+        if (rating === 'r') {
+          question = drawAdultQuestion(kind);
+        } else if (mode === 'online' && kind === 'Dare') {
+          question = choice(remoteDares);
         } else {
           const response = await fetch('https://api.truthordarebot.xyz/api/' + kind.toLowerCase() + '?rating=' + rating + '&_=' + Date.now(), { signal: controller.signal });
           if (!response.ok) throw new Error('Question request failed');
